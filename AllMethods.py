@@ -63,19 +63,24 @@
 # =============================================================
 # ===============================================Set Methods
 # =============================================================
-# s.add()             # Add item                      {1,2}.add(3) -> {1,2,3}
-# s.update()          # Add multiple items            {1,2}.update([3,4])
-# s.remove()          # Remove item                   {1,2,3}.remove(2)
-# s.discard()         # Remove if exists              {1,2,3}.discard(2)
-# s.pop()             # Remove random item            {1,2,3}.pop()
-# s.clear()           # Remove all items              {1,2}.clear()
-# s.union()           # Combine sets                  {1,2}.union({3,4})
-# s.intersection()    # Common values                 {1,2,3}.intersection({2,3,4})
-# s.difference()      # Values in first only          {1,2,3}.difference({2})
-# s.symmetric_difference() # Non-common values       {1,2,3}.symmetric_difference({2,4})
-# s.issubset()        # Check subset                  {1,2}.issubset({1,2,3})
-# s.issuperset()      # Check superset                {1,2,3}.issuperset({1,2})
-# s.isdisjoint()      # No common elements            {1,2}.isdisjoint({3,4})
+# s.add()                  # Add item                           {1,2}.add(3) -> {1,2,3}
+# s.update()               # Add multiple items                 {1,2}.update([3,4]) -> {1,2,3,4}
+# s.remove()               # Remove item                        {1,2,3}.remove(2) -> {1,3}
+# s.discard()              # Remove if exists                   {1,2,3}.discard(2) -> {1,3}
+# s.pop()                  # Remove random item                 {1,2,3}.pop() -> 1 (or 2 or 3)
+# s.clear()                # Remove all items                   {1,2}.clear() -> set()
+# s.union()                # Combine sets                       {1,2}.union({3,4}) -> {1,2,3,4}
+# s.intersection()         # Common values                      {1,2,3}.intersection({2,3,4}) -> {2,3}
+# s.difference()           # Values in first only               {1,2,3}.difference({2}) -> {1,3}
+# s.symmetric_difference() # Non-common values                  {1,2,3}.symmetric_difference({2,4}) -> {1,3,4}
+# s.issubset()             # Check subset                       {1,2}.issubset({1,2,3}) -> True
+# s.issuperset()           # Check superset                     {1,2,3}.issuperset({1,2}) -> True
+# s.isdisjoint()           # No common elements                 {1,2}.isdisjoint({3,4}) -> True
+# s.copy()                 # Create shallow copy                {1,2}.copy() -> {1,2}
+# s.intersection_update()  # Keep only common values            {1,2,3}.intersection_update({2,3,4}) -> {2,3}
+# s.difference_update()    # Remove common values               {1,2,3}.difference_update({2}) -> {1,3}
+# s.symmetric_difference_update() # Update with non-common      {1,2,3}.symmetric_difference_update({2,4}) -> {1,3,4}
+# s.update()               # Merge sets                         {1,2}.update({3,4}) -> {1,2,3,4}
 # =============================================================
 # ===============================================tuple Methods
 # =============================================================

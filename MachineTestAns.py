@@ -155,42 +155,19 @@
 #     return res
 # print(Count_frequency_string("ali"))
 
-def Count_frequency_string(text):
-    res = {}
-    for i in set(text):
-        res[i]  = text.count(i)
-    return res
-print(Count_frequency_string("ali"))
+# def Count_frequency_string(text):
+#     res = {}
+#     for i in set(text):
+#         res[i]  = text.count(i)
+#     return res
+# print(Count_frequency_string("ali"))
+
+# 3. Find missing number in a list of 1 to N.
+# 
+def  find_missing(lis):
+    data = set([i for i in range(max(lis)+1)]) 
+    lisset = set(lis)
+    
 
 
-s.upper()       # UPPERCASE
-s.lower()       # lowercase
-s.title()       # Title Case
-s.capitalize() # First letter capital
-s.swapcase()    # Case reverse
 
-s.strip()       # Remove spaces both sides
-s.lstrip()      # Remove left spaces
-s.rstrip()      # Remove right spaces
-
-s.replace()     # Replace text
-s.split()       # Convert string to list 
-s.join()        # Join list into string ",".join(text)
-
-s.find()        # Find index return -1 if not found
-s.index()       # Find index (error if not found)
-s.count()       # Count occurrences
-
-s.startswith() # Check prefix
-s.endswith()   # Check suffix
-
-s.isalpha()    # Only letters
-s.isdigit()    # Only digits
-s.isalnum()    # Letters + digits
-s.isspace()    # Only spaces
-
-s.center()
-s.ljust()
-s.rjust()
-
-s.zfill()
