@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="login()">Login & Get Token</button>
+  <pre id="output"></pre>
+
+<script>
+  function log(msg) {
+    document.getElementById('output').textContent += msg + '\n';
+    console.log(msg);
+  }
+
+  async function login() {
+    try {
+      log('⏳ Sending login request...');
+
+      const res = await fetch('http://127.0.0.1:8000/api/auth/login/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: 'testuser',
+          password: 'test1234'
+        })
+      });
+
+      log('📡 Status: ' + res.status);
+      const data = await res.json();
+      log('📦 Response: ' + JSON.stringify(data, null, 2));
+
+      if (data.access) {
+        localStorage.setItem('access_token', data.access);
+        localStorage.setItem('refresh_token', data.refresh);
+        log('✅ Tokens saved to localStorage!');
+
+        // Call protected route
+        const profileRes = await fetch('http://127.0.0.1:8000/api/profile/', {
+          headers: { 'Authorization': 'Bearer ' + data.access }
+        });
+        const profile = await profileRes.json();
+        log('👤 Profile: ' + JSON.stringify(profile, null, 2));
+      } else {
+        log('❌ No token received: ' + JSON.stringify(data));
+      }
+
+    } catch (err) {
+      log('🚨 CORS or Network Error: ' + err.message);
+      log('➡️  Make sure Django is running and CORS is configured!');
+    }
+  }
+</script>
+</body>
+</html>
