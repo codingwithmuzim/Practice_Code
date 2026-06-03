@@ -164,10 +164,15 @@
 
 # 3. Find missing number in a list of 1 to N.
 # 
-def  find_missing(lis):
-    data = set([i for i in range(max(lis)+1)]) 
-    lisset = set(lis)
-    
-
-
-
+# def  find_missing(lis):
+#     data = set(range(1, max(lis)+1))
+#     lisset = set(lis)
+#     res = data - lisset
+#     return list(res)
+# print(find_missing([1,6,9]))
+# def  find_missing(lis):
+#     data = set(range(1, max(lis)+1))
+#     lisset = set(lis)
+#     res = data.difference(lisset) # using set method 
+#     return list(res)
+# print(find_missing([1,2,3,55]))
